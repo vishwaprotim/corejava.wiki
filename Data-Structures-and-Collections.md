@@ -13,7 +13,16 @@ The dataset is large, i.e., 60M. Hence we need to consider below points of Array
 - Once the memory is allocated, old elements are copied to this new list.
 - To prevent frequent resizing and copy operations, it is always advisable to declare the initial size, in this case it is 60_000_000
  
+```java
+    static final int DATA_SIZE = 60_000_000;
+    static List<Long> dataset = new ArrayList<>(DATA_SIZE);
 
+    static {
+        for(int i = 0; i < DATA_SIZE; i++){
+            dataset.add((long) i);
+        }
+    }
+```
 
 Performance Benchmark Output
 ```shell
