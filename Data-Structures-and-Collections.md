@@ -24,7 +24,10 @@ The dataset is large, i.e., 60M. Hence we need to consider below points of Array
     }
 ```
 
-Performance Benchmark Output
+Let us check the code here: [LoopVsStream.java](https://github.com/vishwaprotim/corejava/blob/main/com/protim/corejava/LoopVsStream.java)
+
+**Performance Benchmark Output**
+
 ```shell
 JVM is warming up...
 JVM warmup completed...
@@ -35,4 +38,6 @@ Operation: Parallel Stream | Sum: 1,799,999,970,000,000 | Time Taken: 91ms
 
 Process finished with exit code 0
 ```
+
+**Observation**
 
