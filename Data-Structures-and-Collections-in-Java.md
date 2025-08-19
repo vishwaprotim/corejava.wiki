@@ -1,4 +1,4 @@
-# Data Structures: Performance of Loops vs Streams
+# Performance of Loops vs Streams
 
 Here, we will measure the performance of Loops and Streams for a Task T1 - Calculating sum of first 60 million numbers. The dataset is stored into an array list. We need to iterate through this list and calculate the sum of the numbers. We will consider below operations
 
