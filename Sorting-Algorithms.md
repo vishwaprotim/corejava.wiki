@@ -90,7 +90,7 @@
 
          Time and Space Complexity:
          [*] Time Complexity - As we have nested loops, time complexity is O(n^2)
-         [*] Space Complexity - Space complexity is O(n)
+         [*] Space Complexity - Space complexity is O(1)
 
 Code: [BubbleSort](https://github.com/vishwaprotim/corejava/blob/main/com/protim/corejava/sort/BubbleSort.java)
 
@@ -157,8 +157,62 @@ Code: [BubbleSort](https://github.com/vishwaprotim/corejava/blob/main/com/protim
         Time and Space Complexity
         Due to nested loops, and no separate storage space being used, we can infer that
         [*] Time Complexity is O(n^2)
-        [*] Space Complexity is O(n)
+        [*] Space Complexity is O(1)
 
 
 
 Code: [SelectionSort](https://github.com/vishwaprotim/corejava/blob/main/com/protim/corejava/sort/SelectionSort.java)
+
+
+# 3. Insertion Sort
+
+    Let us say you have a deck of cards
+    You pick one, and keep it aside in the "Sorted Section".
+    Now you pick another and put it in the sorted section. While putting,
+    you compare and arrange it properly to maintain the order.
+
+    Repeat this process till all cards from the deck are moved to the "Sorted Section"
+    Now you have your cards sorted.
+
+    The line separates the sorted and unsorted sections
+    3,2,1,4,0 -> Test Data, Unsorted Array
+
+    3|2,1,4,0   j = 1, key = 2 Start operation
+      *
+    2,3|1,4,0   j = 2, key = 1
+        *
+    1,2,3|4,0   j = 3, key = 4
+          *
+    1,2,3,4|0   j = 4, key = 0
+            *
+    0,1,2,3,4   j = 5-> Sorted Array
+
+    As you can see, the outer loop is in range 1 <= j < arr.length
+    The inner loop is where we check and insert the element in its correct position.
+    To do this,
+    1. Select the key
+    2. In the Sorted Section of array, i.e., from 0 to j-1
+       From the last index (j-1), keep shifting all the elements
+       which are greater than the key to the right
+    3. Now insert the key at the correct index
+
+        Let's say array is 1,2,4,5|3, where 1,2,4,5 is the sorted section and key is 3
+        So from the sorted section's last index, we keep shifting the elements
+        to the right unless we encounter element smaller than the key
+
+            Start of the iteration key = 3, array = 1,2,4,5,3
+            Iteration 1: key = 3, array = 1,2,4,5,5
+            Iteration 2: key = 3, array = 1,2,4,4,5
+            Iteration 3: Now we see that 2 is less than the key. So we stop here
+            Now we insert 3 at this position
+            1,2,4,4,5 -> 1,2,3,4,5
+                *
+            Thus, we complete our sorting for the inner loop.
+
+
+    Time and Space Complexity
+    [*] Time Complexity = O(n^2), as we have nested loops
+    [*] Space Complexity = O(1), as we have not used any additional memory
+
+
+Code: [InsertionSort](https://github.com/vishwaprotim/corejava/blob/main/com/protim/corejava/sort/InsertionSort.java)
